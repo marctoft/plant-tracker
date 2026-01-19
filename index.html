@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Tracker - 30 Plants Weekly</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 Plant Tracker</h1>
+            <p class="subtitle">Track your plant diversity</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="track">Track</button>
+            <button class="tab" data-tab="week">This Week</button>
+            <button class="tab" data-tab="reports">Reports</button>
+        </nav>
+
+        <!-- Track Tab -->
+        <section id="track-tab" class="tab-content active">
+            <div class="week-progress">
+                <div class="progress-header">
+                    <span>This Week's Progress</span>
+                    <span class="progress-count"><span id="week-count">0</span> / 30</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="add-plant-section">
+                <h2>Add Plant</h2>
+
+                <div class="input-group">
+                    <input type="text" id="plant-input" list="plant-suggestions" placeholder="Type a plant name..." autocomplete="off">
+                    <button id="add-custom-btn" class="btn btn-primary">Add</button>
+                </div>
+                <datalist id="plant-suggestions"></datalist>
+
+                <div id="plant-suggestions-chips" class="plant-chips"></div>
+            </div>
+
+            <div class="weeks-plants">
+                <h2>This Week</h2>
+                <div id="weeks-accordion" class="accordion"></div>
+            </div>
+        </section>
+
+        <!-- This Week Tab -->
+        <section id="week-tab" class="tab-content">
+            <div class="week-summary">
+                <h2>Week Summary</h2>
+                <p class="week-dates" id="week-dates"></p>
+                <div class="stat-card">
+                    <div class="stat-number" id="unique-count">0</div>
+                    <div class="stat-label">Unique Plants</div>
+                </div>
+            </div>
+
+            <div class="plants-by-day">
+                <h3>Plants by Day</h3>
+                <div id="plants-by-day"></div>
+            </div>
+
+            <div class="all-plants-week">
+                <h3>All Unique Plants This Week</h3>
+                <div id="all-plants-week" class="plant-tags"></div>
+            </div>
+        </section>
+
+        <!-- Reports Tab -->
+        <section id="reports-tab" class="tab-content">
+            <h2>Reports</h2>
+
+            <div class="report-section">
+                <h3>Last 4 Weeks</h3>
+                <div id="weekly-chart" class="chart"></div>
+            </div>
+
+            <div class="report-section">
+                <h3>Monthly Comparison</h3>
+                <div id="monthly-stats" class="stats-grid"></div>
+            </div>
+
+            <div class="report-section">
+                <h3>All Time Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-entries">0</div>
+                        <div class="stat-desc">Total Entries</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="unique-plants">0</div>
+                        <div class="stat-desc">Unique Plants</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="weeks-goal-met">0</div>
+                        <div class="stat-desc">Weeks Goal Met</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="best-week">0</div>
+                        <div class="stat-desc">Best Week</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-section">
+                <h3>Top Plants</h3>
+                <div id="top-plants" class="top-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
